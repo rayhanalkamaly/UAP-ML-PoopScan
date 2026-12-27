@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PoopScan</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header>
+    <a class="brand" href="/"><i></i>PoopScan</a>
+    <nav role="tablist">
+      <button role="tab" aria-selected="true" data-page="scan">Periksa</button>
+      <button role="tab" aria-selected="false" data-page="eval">Evaluasi model</button>
+    </nav>
+  </header>
+
+  <main id="scan" class="scan">
+    <div class="stage" id="stage">
+      <label class="empty" id="empty">
+        <span class="ring"></span>
+        <b>Letakkan foto feses di sini</b>
+        <small>Seret foto, atau klik untuk memilih file</small>
+        <input id="file" type="file" accept="image/*">
+      </label>
+      <div class="viewer" id="viewer" hidden>
+        <img id="photo" alt="Foto yang diperiksa">
+        <img id="heat" alt="Foto dengan heatmap Grad-CAM" hidden>
+        <div class="divider" id="divider" hidden><span></span></div>
+        <input id="wipe" type="range" min="0" max="100" value="50" aria-label="Geser untuk membandingkan foto asli dan Grad-CAM" hidden>
+      </div>
+      <p class="caption" id="caption" hidden><span>Foto asli</span><span>Grad-CAM</span></p>
+    </div>
+
+    <aside>
+      <div id="intro">
+        <h1>Feses bisa memberi tanda sebelum satu kandang sakit.</h1>
+        <p class="lead">Foto feses ayam dari dekat. Dua model akan memeriksanya dan menunjukkan bagian mana yang mereka lihat.</p>
+        <ul class="tips">
+          <li>Satu feses per foto, posisikan di tengah</li>
+          <li>Cahaya cukup, tanpa bayangan tangan</li>
+          <li>Foto dari atas, jarak sekitar 30 cm</li>
+        </ul>
+      </div>
+
+      <div id="result" hidden aria-live="polite">
+        <div class="seg" id="seg">
+          <button data-view="mobilenetv3" aria-pressed="true">MobileNetV3</button>
+          <button data-view="resnet50" aria-pressed="false">ResNet50</button>
+          <button data-view="ensemble" aria-pressed="false">Ensemble</button>
+        </div>
+        <p class="pre">Paling mirip dengan</p>
+        <h2 id="label"></h2>
+        <div class="spectrum" id="spectrum"></div>
+        <dl id="legend"></dl>
+        <p class="agree" id="agree"></p>
+        <p id="advice"></p>
+      </div>
+
+      <p class="error" id="error" role="alert"></p>
+      <div class="actions">
+        <label class="btn" id="pick">Pilih foto<input id="file2" type="file" accept="image/*"></label>
+        <label class="btn quiet">Buka kamera<input id="camera" type="file" accept="image/*" capture="environment"></label>
+      </div>
+      <div id="history" hidden>
+        <h3>Diperiksa di sesi ini</h3>
+        <div class="strip" id="strip"></div>
+      </div>
+      <p class="note">Skrining awal, bukan diagnosis. Model hanya mengenal tiga kelas, termasuk saat fotonya bukan feses ayam.</p>
+    </aside>
+  </main>
+
+  <main id="eval" class="eval" hidden>
+    <h1>Seberapa bisa dipercaya?</h1>
+    <p class="lead">Diuji pada 966 foto yang tidak dipakai untuk melatih model. Data dibagi 70% train, 15% validation, 15% test, dengan foto yang mirip dijaga di bagian yang sama.</p>
+    <h3>Hasil di test set</h3>
+    <div class="scroll"><table>
+      <thead><tr><th>Model</th><th>Accuracy</th><th>Precision</th><th>Recall</th><th>F1</th></tr></thead>
+      <tbody>{% for r in rows %}<tr><td>{{ r.name }}</td><td>{{ '%.2f'|format(r.accuracy) }}%</td><td>{{ '%.2f'|format(r.precision) }}%</td><td>{{ '%.2f'|format(r.recall) }}%</td><td>{{ '%.2f'|format(r.f1) }}%</td></tr>{% endfor %}</tbody>
+    </table></div>
+    <h3>Hyperparameter tuning</h3>
+    <div class="scroll"><table>
+      <thead><tr><th>Model</th><th>Learning rate</th><th>F1 validation terbaik</th></tr></thead>
+      <tbody>{% for r in tuning %}<tr><td>{{ r.name }}</td><td>{{ r.lr }}</td><td>{{ '%.2f'|format(r.f1) }}%</td></tr>{% endfor %}</tbody>
+    </table></div>
+    <h3>Di mana model salah</h3>
+    <figure><img src="/figures/confusion_matrix.png" alt="Confusion matrix MobileNetV3 dan ResNet50"></figure>
+    <h3>Proses belajar</h3>
+    <figure><img src="/figures/training_curves.png" alt="Kurva train loss dan F1 validation per epoch"></figure>
+    <h3>Batasan</h3>
+    <p>Foto berasal dari peternakan di Arusha dan Kilimanjaro, Tanzania, dan latar tiap kelas tampak berbeda. Akurasi di kandang lain bisa lebih rendah. Sumber data: <a href="https://zenodo.org/records/4495536">Machuve et al. (2021), Zenodo</a>.</p>
+  </main>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
