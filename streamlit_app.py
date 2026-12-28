@@ -69,11 +69,15 @@ header[data-testid="stHeader"], [data-testid="stToolbar"], [data-testid="stDecor
 .card span { color:var(--muted); font-size:14px; }
 .card.best { background:var(--ink); color:#eef1ec; }
 .card.best span { color:#a9bfb1; }
-.tbl { width:100%; border-collapse:collapse; background:#fff; border-radius:14px; overflow:hidden; font-variant-numeric:tabular-nums; }
-.tbl th, .tbl td { padding:12px 14px; text-align:right; border-bottom:1px solid #e3e8e1; }
-.tbl th { color:var(--muted); font-weight:400; font-size:14px; }
-.tbl th:first-child, .tbl td:first-child { text-align:left; }
-.tbl tr:last-child td { border-bottom:0; }
+.stMarkdown table.tbl { display:table; width:100%; max-width:100%; margin:0; border:0; border-collapse:separate; border-spacing:0; background:#fff;
+  border-radius:14px; overflow:hidden; font-variant-numeric:tabular-nums; }
+.stMarkdown table.tbl th, .stMarkdown table.tbl td { padding:12px 14px; text-align:right; border:0; border-bottom:1px solid #e3e8e1; background:transparent; white-space:nowrap; }
+.stMarkdown table.tbl th { color:var(--muted); font-weight:400; font-size:14px; }
+.stMarkdown table.tbl th:first-child, .stMarkdown table.tbl td:first-child { text-align:left; white-space:normal; }
+.stMarkdown table.tbl tr:last-child td { border-bottom:0; }
+[data-testid="stExpanderDetails"] table.tbl th, [data-testid="stExpanderDetails"] table.tbl td { padding:10px 8px; font-size:14px; }
+[data-testid="stMarkdownContainer"] { overflow-x:auto; }
+@media (max-width:600px) { .stMarkdown table.tbl th, .stMarkdown table.tbl td { padding:10px 5px !important; font-size:13px !important; } }
 .sect { font-weight:600; font-size:24px; letter-spacing:-.02em; margin:34px 0 12px; }
 .steps { counter-reset:s; list-style:none; padding:0; margin:0; display:grid; gap:10px; }
 .steps li { counter-increment:s; background:#fff; border-radius:14px; padding:14px 16px 14px 56px; position:relative; }
