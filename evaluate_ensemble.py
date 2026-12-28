@@ -7,8 +7,9 @@ import pandas as pd
 import torch
 from PIL import Image
 
-from app import CLASSES, MODELS, ROOT, TF, forward
+from engine import CLASSES, ROOT, TF, forward, load_models
 
+MODELS = load_models()
 data = ROOT / "poopscan_work" / "data"
 df = pd.read_csv(data / "splits.csv")
 df = df[df.split == "test"].reset_index(drop=True)
@@ -17,7 +18,7 @@ for i, r in df.iterrows():
     im = Image.open(data / Path(r.path.replace("\\", "/"))).convert("RGB")
     x = TF(im).unsqueeze(0)
     with torch.no_grad():
-        p = torch.stack([forward(n, x)[0].softmax(1)[0] for n in MODELS]).mean(0)
+        p = torch.stack([forward(MODELS[n], n, x)[0].softmax(1)[0] for n in MODELS]).mean(0)
     y.append(CLASSES.index(r.label))
     pred.append(int(p.argmax()))
     if (i + 1) % 100 == 0:

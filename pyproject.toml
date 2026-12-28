@@ -3,7 +3,7 @@ name = "poopscan"
 version = "1.0.0"
 description = "Chicken disease classification from fecal images"
 requires-python = ">=3.10"
-dependencies = ["flask", "torch", "torchvision", "pillow", "numpy", "pandas"]
+dependencies = ["streamlit", "torch", "torchvision", "pillow", "numpy", "pandas"]
 
 [tool.pdm]
 distribution = false
