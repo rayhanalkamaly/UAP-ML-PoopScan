@@ -2,7 +2,7 @@
 
 Klasifikasi penyakit ayam dari foto feses (Coccidiosis, Salmonella, Sehat) menggunakan MobileNetV3 dan ResNet50, dengan Grad-CAM dan aplikasi web Streamlit.
 
-**Live demo:** https://poultrylensai.streamlit.app/
+**Live demo:** https://chickscan-ml.streamlit.app/
 
 Ujian Akhir Praktikum Machine Learning, Semester 7, Universitas Muhammadiyah Malang.
 Nama: M. Rayhan Shaffarukhan Alkamaly
@@ -220,7 +220,7 @@ Garis putus-putus menandai awal fine-tuning.
 ## 8. Live demo
 
 <!-- ISI link setelah deploy -->
-Aplikasi dapat dicoba di: **[PoopScan](https://poultrylensai.streamlit.app/)**
+Aplikasi dapat dicoba di: **[PoopScan](https://chickscan-ml.streamlit.app/)**
 
 Gambar uji yang disarankan adalah foto dari test set dataset, atau foto feses ayam sendiri.
 
